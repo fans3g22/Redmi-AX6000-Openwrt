@@ -9,14 +9,21 @@
 # fragments cannot silently override them.
 for kernel_config in target/linux/mediatek/filogic/config-*; do
   if [ -f "$kernel_config" ]; then
-    sed -i -E '/^(# )?CONFIG_DEBUG_INFO(=| is not set)/d; /^(# )?CONFIG_DEBUG_INFO_BTF(=| is not set)/d; /^(# )?CONFIG_DEBUG_INFO_REDUCED(=| is not set)/d' "$kernel_config"
+    sed -i -E '/^(# )?CONFIG_(DEBUG_INFO|DEBUG_INFO_BTF|DEBUG_INFO_REDUCED|BPF_SYSCALL|BPF_JIT|TRACEPOINTS|FTRACE|KPROBES|KPROBE_EVENTS|BPF_EVENTS)(=| is not set)/d' "$kernel_config"
     cat >> "$kernel_config" <<'EOF'
 
-# Required by Honk eBPF CO-RE. OpenWrt strips debug symbols from the final
-# image, while retaining the BTF section used through /sys/kernel/btf/vmlinux.
+# Required by Honk eBPF CO-RE & raw_tracepoint (__skb_recv_udp). OpenWrt strips
+# debug symbols from the final image, while retaining BTF & tracepoint support.
 CONFIG_DEBUG_INFO=y
 # CONFIG_DEBUG_INFO_REDUCED is not set
 CONFIG_DEBUG_INFO_BTF=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT=y
+CONFIG_TRACEPOINTS=y
+CONFIG_FTRACE=y
+CONFIG_KPROBES=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_BPF_EVENTS=y
 EOF
   fi
 done

@@ -153,7 +153,7 @@ jobs:
           echo "::warning::Generated kernel .config was not found in build_dir"
         else
           echo "Found kernel config: $kernel_config"
-          grep -E '^CONFIG_DEBUG_INFO(=|_BTF=|_DWARF)' "$kernel_config" || echo "No debug info config matched"
+          grep -E '^CONFIG_(DEBUG_INFO|DEBUG_INFO_BTF|BPF_SYSCALL|TRACEPOINTS|FTRACE|KPROBES|BPF_EVENTS)=' "$kernel_config" || echo "No debug/eBPF info config matched"
         fi
 
         echo "==> Checking built vmlinux for .BTF section..."
