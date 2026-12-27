@@ -2,7 +2,7 @@
 
 本项目基于 **[ImmortalWrt](https://github.com/immortalwrt/immortalwrt) 25.12 分支** 构建，专为 **红米 Redmi AX6000 (MT7986A Filogic)** 定制。
 
-保持 ImmortalWrt 官方原汁原味的基础系统与默认网络行为，仅在其基础上集成核心代理、DNS 分流、无缝漫游与全硬件加速，无任何多余脚本或冗余插件注入。
+保持 ImmortalWrt 官方基础系统与默认网络行为，仅在其基础上集成核心代理、DNS 分流、无缝漫游与全硬件加速，无任何多余脚本或冗余插件注入。
 
 ---
 
